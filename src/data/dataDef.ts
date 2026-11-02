@@ -76,7 +76,9 @@ export interface FeaturedProject {
   pipeline?: string[];
   metrics: ProjectMetricItem[];
   tags: string[];
-  youtubeId: string;
+  youtubeId?: string;
+  video?: string;
+  poster?: string;
 }
 
 /**

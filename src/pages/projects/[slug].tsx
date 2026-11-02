@@ -4,6 +4,9 @@ import {FC, memo} from 'react';
 
 import Page from '../../components/Layout/Page';
 import ContributionSection from '../../components/Project/ContributionSection';
+import FormationErrorDiagram from '../../components/Project/FormationErrorDiagram';
+import OnOffChart from '../../components/Project/OnOffChart';
+import PipelineDiagram from '../../components/Project/PipelineDiagram';
 import ProjectMetric from '../../components/Project/ProjectMetric';
 import {featuredProjects, SectionId} from '../../data/data';
 
@@ -44,6 +47,15 @@ const triceratopsContribution = {
   external: ['NVIDIA Isaac ROS Visual SLAM', 'AprilTag'],
 };
 
+const usvFormationContribution = {
+  mine: [
+    'Built the Unity three-boat fleet simulation: hull response to waves, stern wakes, rain, fog and night conditions',
+    'Developed the vision-based follower controller and the YOLOv8 detector, including an auto-labelled dataset from the simulator',
+    'Designed the vision-only Kalman filter that estimates range and leader speed from the camera, and the experiments testing it',
+  ],
+  external: ['Unity 2022.3', 'Suimono water system', 'Ultralytics YOLOv8'],
+};
+
 // Define all your projects here
 const projects: Record<
   string,
@@ -51,6 +63,7 @@ const projects: Record<
     title: string;
     description: string;
     image?: string;
+    hero?: JSX.Element;
     videos?: {src: string; caption: string}[];
     images?: {src: string; caption: string}[];
     youtubeIds?: {id: string; caption: string}[];
@@ -1716,6 +1729,139 @@ const projects: Record<
       {label: 'Related: Multi-map Navigation (TurtleBot3)', url: '/projects/turtlebot-multi-map-nav'},
     ],
   },
+  'usv-formation': {
+    title: 'Vision-Only USV Fleet Formation in Rain and Darkness',
+    description:
+      'Follower boats hold formation using only a camera and a Kalman filter, with no leader telemetry, speed sensor or GPS. Tested in a Unity simulation.',
+    image: 'https://stanleychueh.com/images/portfolio/usv-formation.jpg',
+    hero: (
+      <figure>
+        <video
+          autoPlay
+          className="w-full rounded-lg shadow-lg"
+          controls
+          loop
+          muted
+          playsInline
+          src="/videos/usv-formation-on-vs-off.mp4"
+        />
+        <figcaption className="mt-2 text-center text-sm text-gray-400">
+          The same dark storm lap with the Kalman filter on and off, at 2× speed. Neither version is given the leader&apos;s speed or
+          position. The detector is blocked for 2 s every 18 s as a test.
+        </figcaption>
+      </figure>
+    ),
+    sections: [
+      {
+        title: 'Key Results',
+        content: (
+          <div className="space-y-4">
+            <p>
+              Can a boat hold formation from what its camera sees, with nothing else to rely on? In simulated rain, night and storms, yes:
+              the Kalman filter holds followers within a few metres and recovers from a lost detection in about a second.
+            </p>
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+              <ProjectMetric label="Formation error, dark storm" value="3.5 m vs 7.1 m Kalman OFF" />
+              <ProjectMetric label="Recovery after 2 s box loss" value="1.2 s vs 5.0 s Kalman OFF" />
+              <ProjectMetric label="Leader detection, heavy rain" value="0% → 88%" />
+              <ProjectMetric label="Inputs" value="Camera + own commands" />
+            </div>
+            <p className="text-sm text-gray-400">
+              All results are from a Unity simulation at a fixed 10 Hz. Nothing here has been run on a real boat yet.
+            </p>
+          </div>
+        ),
+      },
+      {
+        title: 'How It Works',
+        content: <PipelineDiagram />,
+      },
+      {
+        title: 'My Contribution',
+        content: <ContributionSection {...usvFormationContribution} />,
+      },
+      {
+        title: 'Reading Speed from the Image',
+        content: (
+          <div className="space-y-4">
+            <p>
+              When the leader&apos;s box shrinks, either the leader sped up or the follower slowed down. The filter separates the two using
+              the follower&apos;s own commands, and keeps the leader&apos;s speed as a state it estimates from images alone. It also rejects
+              boxes that disagree with its prediction.
+            </p>
+            <img
+              alt="Line chart of the estimated leader speed following the true leader speed with a short delay"
+              className="w-full rounded-lg"
+              src="/images/portfolio/usv-leader-speed-estimate.png"
+            />
+            <p className="text-sm text-gray-400 text-center mt-2">
+              Leader speed recovered from images. It lags by about 1 to 2 s and overshoots during speed changes (RMS error 2.6 m/s in this
+              run).
+            </p>
+          </div>
+        ),
+      },
+      {
+        title: 'Results',
+        content: (
+          <div className="space-y-4">
+            <OnOffChart />
+            <p>
+              After a 2 s detection loss on these laps, Kalman is back in formation in 0.9 to 1.2 s, and Kalman OFF takes 1.8 to 5.2 s. In heavy
+              rain and at night, the original detector almost never found the leader, so I generated an auto-labelled rain, fog and night
+              dataset from the simulator and fine-tuned YOLOv8 on it. Detection rose to about 88% of frames, close to the maximum here because
+              the scheduled dropouts remove about 11%.
+            </p>
+          </div>
+        ),
+      },
+      {
+        title: 'How Error Is Measured',
+        content: <FormationErrorDiagram />,
+      },
+      {
+        title: 'What Still Fails',
+        content: (
+          <ul className="list-disc space-y-2 pl-5">
+            <li>
+              <strong className="text-white">Huge waves.</strong> On a full lap, one of two Kalman runs lost the leader for good after a dropout,
+              and one follower drifted away (891 m error). The other run held at 3.6 m, and Kalman OFF held both at about 7 m. With speed changes
+              added, both struggle, with 1 of 3 Kalman runs and 2 of 3 Kalman OFF runs ending far out of formation.
+            </li>
+            <li>
+              <strong className="text-white">Speed changes.</strong> The speed estimate lags, so error grows each time the leader changes speed.
+              In clear water with S-turns, median error is 8.5 m for Kalman and 10.4 m for Kalman OFF, and Kalman is more than 10 m out of
+              formation about 26% of the time.
+            </li>
+            <li>
+              <strong className="text-white">Tight turns.</strong> Long turns of about 164 m radius broke formation for every method in earlier
+              tests, and have not been re-tested in this vision-only setup.
+            </li>
+            <li>
+              <strong className="text-white">Simulation limits.</strong> The loop has zero processing delay. The hull model is simplified (thrust,
+              steering torque, drag, wave-driven heave, pitch and roll), with no wind or currents, and the own-speed model closely matches this
+              simulated hull. Box size is calibrated at a known starting distance, and the followers start on a shared signal.
+            </li>
+            <li>These are 2 or 3 seeds per condition, so the results are descriptive rather than statistically confirmed.</li>
+          </ul>
+        ),
+      },
+      {
+        title: 'The Simulator',
+        content: (
+          <div className="space-y-3">
+            <p>
+              I built the simulator in Unity so the camera sees realistic motion and conditions: hulls pitch and roll on waves, boats leave wakes,
+              and rain, fog and night lighting can be set for each run.
+            </p>
+            <video autoPlay className="w-full rounded-lg shadow-lg" controls loop muted playsInline src="/videos/usv-formation-aerial.mp4" />
+            <p className="text-sm text-gray-400 text-center">Water and wake rendering from above, in a scripted rendering test on a tighter turn</p>
+          </div>
+        ),
+      },
+    ],
+    links: [{label: 'GitHub', url: 'https://github.com/StanleyChueh/Unity_Ship_Formation_Study'}],
+  },
 };
 
 // Required for static export - generates all project pages at build time
@@ -1786,6 +1932,8 @@ const ProjectPage: FC<{slug: string}> = memo(({slug}) => {
             <h1 className="text-4xl font-bold mb-4">{project.title}</h1>
             <p className="text-xl text-gray-300">{project.description}</p>
           </section>
+
+          {project.hero && <section className="mb-12">{project.hero}</section>}
 
           {/* Text Sections */}
           {project.sections?.map((section, index) => (

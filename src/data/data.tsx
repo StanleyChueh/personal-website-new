@@ -158,6 +158,24 @@ export const featuredProjects: FeaturedProject[] = [
     tags: ['Visual SLAM', 'AprilTag', 'RGB-D', 'ROS2', 'Autonomous Navigation'],
     youtubeId: 'X7kAB2d0PGs',
   },
+  {
+    slug: 'usv-formation',
+    url: '/projects/usv-formation',
+    title: 'Vision-Only USV Fleet Formation in Rain and Darkness',
+    subtitle: 'Unity Simulation',
+    tagline:
+      'Follower boats hold formation using only a camera and a Kalman filter, with no leader telemetry, speed sensor or GPS. Tested in a Unity simulation.',
+    pipeline: ['Auto-labelled YOLOv8 detector', 'Vision-only Kalman filter', 'Speed and steering control', 'Unity simulation'],
+    metrics: [
+      {label: 'Formation error, dark storm', value: '3.5 m vs 7.1 m Kalman OFF'},
+      {label: 'Recovery after 2 s box loss', value: '1.2 s vs 5.0 s'},
+      {label: 'Leader detection, heavy rain', value: '0% → 88%'},
+      {label: 'Inputs', value: 'Camera + own commands'},
+    ],
+    tags: ['Vision-Only', 'YOLOv8', 'Kalman Filter', 'Formation Control', 'Unity', 'USV'],
+    video: '/videos/usv-formation-card.mp4',
+    poster: '/images/portfolio/usv-formation-card.jpg',
+  },
 ];
 
 /**

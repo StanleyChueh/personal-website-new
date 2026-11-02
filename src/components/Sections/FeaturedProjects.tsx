@@ -19,7 +19,7 @@ const FeaturedProjects: FC = memo(() => {
             Learning-based robotic systems, from data collection and simulation to real-world deployment.
           </p>
         </div>
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
           {featuredProjects.map(project => (
             <div
               className={classNames(
@@ -30,7 +30,13 @@ const FeaturedProjects: FC = memo(() => {
               )}
               key={project.slug}>
               <div className="relative aspect-video w-full overflow-hidden bg-neutral-900">
-                <YouTubePreview id={project.youtubeId} title={project.title} />
+                {project.youtubeId ? (
+                  <YouTubePreview id={project.youtubeId} title={project.title} />
+                ) : (
+                  <video autoPlay className="h-full w-full object-cover" loop muted playsInline poster={project.poster}>
+                    <source src={project.video} type="video/mp4" />
+                  </video>
+                )}
                 {/* Overlay link: sits above the YouTube iframe so the whole thumbnail is clickable */}
                 <Link aria-label={project.title} className="absolute inset-0" href={project.url} />
               </div>
