@@ -73,45 +73,53 @@ const Hero: FC = memo(() => {
     }, CROSSFADE_MS);
   };
 
+  // Layout differs by orientation, because the clips are all 16:9:
+  // - landscape: the video fills the whole hero (object-cover only trims a little) and the text card floats on top.
+  // - portrait (phones, tablets held upright): a full-bleed cover would crop away ~60-75% of each frame, hiding the
+  //   robot entirely, so the video sits uncropped in a 16:9 band at the top and the text flows underneath it.
   return (
     <Section noPadding sectionId={SectionId.Hero}>
-      <div className="relative flex h-screen w-full items-center justify-center overflow-hidden">
-        <Image
-          alt={`${name}-background`}
-          className="absolute z-0 h-full w-full object-cover"
-          placeholder="blur"
-          priority
-          src={imageSrc}
-        />
-        {allowMotion && videoSrcs && videoSrcs.length > 0 && (
-          <>
-            <video
-              className={classNames(
-                'absolute z-0 h-full w-full object-cover transition-opacity ease-linear',
-                activeSlot === 0 ? 'opacity-100' : 'opacity-0',
-              )}
-              muted
-              onEnded={handleEnded(0)}
-              playsInline
-              ref={slotRefs[0]}
-              style={{transitionDuration: `${CROSSFADE_MS}ms`}}
-            />
-            <video
-              className={classNames(
-                'absolute z-0 h-full w-full object-cover transition-opacity ease-linear',
-                activeSlot === 1 ? 'opacity-100' : 'opacity-0',
-              )}
-              muted
-              onEnded={handleEnded(1)}
-              playsInline
-              ref={slotRefs[1]}
-              style={{transitionDuration: `${CROSSFADE_MS}ms`}}
-            />
-          </>
-        )}
-        <div className="absolute inset-0 z-0 bg-neutral-900/60" />
-        <div className="z-10 max-w-screen-lg px-4 lg:px-0">
-          <div className="flex flex-col items-center gap-y-4 rounded-xl bg-gray-800/40 p-5 text-center shadow-lg backdrop-blur-sm">
+      <div className="relative flex min-h-[100svh] w-full flex-col overflow-hidden bg-neutral-900 portrait:pt-16 landscape:items-center landscape:justify-center landscape:py-16">
+        <div className="relative w-full portrait:aspect-video landscape:absolute landscape:inset-0">
+          <Image
+            alt={`${name}-background`}
+            className="absolute z-0 h-full w-full object-cover"
+            placeholder="blur"
+            priority
+            src={imageSrc}
+          />
+          {allowMotion && videoSrcs && videoSrcs.length > 0 && (
+            <>
+              <video
+                className={classNames(
+                  'absolute z-0 h-full w-full object-cover transition-opacity ease-linear',
+                  activeSlot === 0 ? 'opacity-100' : 'opacity-0',
+                )}
+                muted
+                onEnded={handleEnded(0)}
+                playsInline
+                ref={slotRefs[0]}
+                style={{transitionDuration: `${CROSSFADE_MS}ms`}}
+              />
+              <video
+                className={classNames(
+                  'absolute z-0 h-full w-full object-cover transition-opacity ease-linear',
+                  activeSlot === 1 ? 'opacity-100' : 'opacity-0',
+                )}
+                muted
+                onEnded={handleEnded(1)}
+                playsInline
+                ref={slotRefs[1]}
+                style={{transitionDuration: `${CROSSFADE_MS}ms`}}
+              />
+            </>
+          )}
+          {/* Landscape: darken the whole video so the text card on top stays readable.
+              Portrait: the text is below the video, so only fade the bottom edge into the page. */}
+          <div className="absolute inset-0 z-0 landscape:bg-neutral-900/60 portrait:bg-gradient-to-b portrait:from-transparent portrait:from-70% portrait:to-neutral-900" />
+        </div>
+        <div className="z-10 w-full max-w-screen-lg px-4 portrait:mx-auto portrait:flex portrait:flex-1 portrait:flex-col portrait:justify-center portrait:pb-6 lg:px-0">
+          <div className="flex flex-col items-center gap-y-4 rounded-xl p-5 text-center landscape:bg-gray-800/40 landscape:shadow-lg landscape:backdrop-blur-sm">
             <h1 className="text-4xl font-bold text-white sm:text-5xl lg:text-6xl">{name}</h1>
             {description}
             <div className="flex gap-x-4 text-neutral-100">
@@ -133,7 +141,7 @@ const Hero: FC = memo(() => {
             </div>
           </div>
         </div>
-        <div className="absolute inset-x-0 bottom-6 z-10 flex justify-center">
+        <div className="absolute inset-x-0 bottom-6 z-10 flex justify-center portrait:hidden">
           <a
             className="rounded-full bg-white p-1 ring-white ring-offset-2 ring-offset-gray-700/80 focus:outline-none focus:ring-2 sm:p-2"
             href={`/#${SectionId.Featured}`}>
