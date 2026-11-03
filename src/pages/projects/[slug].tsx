@@ -32,9 +32,11 @@ const openArmContribution = {
     'Built and maintain the OpenArm Isaac Lab simulation environment for teleoperation and Isaac Lab Mimic data generation',
     'Built and maintain the VR teleoperation data-collection pipeline (Meta Quest Pro → Isaac Sim)',
     'Built and maintain the real-world OpenArm deployment code (SmolVLA policy → LeRobot → real robot)',
+    'Battery insertion: collected the real-world dataset, fine-tuned GR00T N1.7, and ran all real-robot evaluations',
   ],
-  collaborators: 'City Science Lab VLA project team',
-  external: ['SmolVLA (Hugging Face)', 'Isaac Lab Mimic (NVIDIA)', 'Isaac Sim (NVIDIA)'],
+  collaborators:
+    'City Science Lab VLA project team (battery-insertion gripper design and camera setup by lab peers; not developed by me)',
+  external: ['SmolVLA (Hugging Face)', 'GR00T N1.7 (NVIDIA)', 'Isaac Lab Mimic (NVIDIA)', 'Isaac Sim (NVIDIA)'],
 };
 
 const triceratopsContribution = {
@@ -1178,7 +1180,73 @@ const projects: Record<
         ),
       },
       {
-        title: '5. Limitations and Future Work',
+        title: '5. Ongoing: Real-World Battery Insertion with GR00T N1.7',
+        content: (
+          <div className="space-y-4">
+            <p>
+              Next, we tested a stronger VLA model, <strong>GR00T N1.7</strong>, on a harder, contact-rich task: picking
+              up a battery and inserting it into a slot. Unlike the sim-to-real pipeline above, this policy is trained
+              on <strong>real-world demonstrations</strong> collected on the OpenArm.
+            </p>
+            <ul className="list-disc list-inside text-gray-300 space-y-1">
+              <li>
+                <strong>Dataset:</strong> 55 real-world episodes (41,360 frames at 30 fps), three cameras (body + two
+                wrist), and 16-D joint-position state/action for both arms
+              </li>
+              <li>
+                <strong>Model:</strong> GR00T N1.7 fine-tuned on the dataset
+              </li>
+              <li>
+                <strong>Inference:</strong> asynchronous inference with real-time chunking (RTC) on the real robot
+              </li>
+            </ul>
+
+            <h3 className="text-lg font-semibold text-white mt-6">Autonomous Rollout (1x speed)</h3>
+            <p>
+              The policy carries out the approach, grasp, reorientation and placement on its own. This is work in
+              progress: most failures happen at the very last step, where the battery lands in the slot but is not
+              pressed in firmly.
+            </p>
+            <div className="mt-4 flex justify-center">
+              <div className="max-w-2xl w-full">
+                <div className="aspect-video">
+                  <iframe
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                    className="rounded-lg shadow-lg"
+                    height="100%"
+                    loading="lazy"
+                    src="https://www.youtube.com/embed/VZsUFWXywb8?autoplay=1&loop=1&playlist=VZsUFWXywb8&mute=1"
+                    style={{border: 'none'}}
+                    title="OpenArm battery insertion with GR00T N1.7 (1x speed)"
+                    width="100%"
+                  />
+                </div>
+                <p className="text-sm text-gray-400 text-center mt-2">
+                  GR00T N1.7 battery insertion on the real OpenArm, 1x speed ·{' '}
+                  <a
+                    className="text-blue-400 hover:underline"
+                    href="https://huggingface.co/datasets/ethanCSL/openarm_insertbattery_lerobot_real_v02"
+                    rel="noopener noreferrer"
+                    target="_blank">
+                    Dataset
+                  </a>{' '}
+                  ·{' '}
+                  <a
+                    className="text-blue-400 hover:underline"
+                    href="https://huggingface.co/ethanCSL/openarm_insertbattery_lerobot_real_gr00t_v02"
+                    rel="noopener noreferrer"
+                    target="_blank">
+                    Model
+                  </a>{' '}
+                </p>
+              </div>
+            </div>
+          </div>
+        ),
+      },
+      {
+        title: '6. Limitations and Future Work',
         content: (
           <div className="space-y-4">
             <p>
@@ -1187,7 +1255,8 @@ const projects: Record<
             </p>
             <ul className="list-disc list-inside text-gray-300 space-y-1">
               <li>Closing the sim-to-real domain gap</li>
-              <li>Evaluating stronger VLA models, such as GR00T N1.7 and π0.7</li>
+              <li>Adding contact/force feedback for precise insertion tasks</li>
+              <li>Evaluating other VLA models, such as π0.7</li>
               <li>Smoothing jerky trajectories during real-world deployment</li>
             </ul>
           </div>

@@ -46,6 +46,7 @@ export type SectionId = (typeof SectionId)[keyof typeof SectionId];
 export const heroData: Hero = {
   imageSrc: heroImage,
   videoSrcs: [
+    '/videos/hero-openarm-battery.mp4',
     '/videos/hero-franka-drawer.mp4',
     '/videos/hero-openarm.mp4',
     '/videos/hero-franka-teleop.mp4',
@@ -116,7 +117,7 @@ export const featuredProjects: FeaturedProject[] = [
       {label: 'Initial real-world eval', value: '40% / 10 rollouts'},
       {label: 'Control rate', value: '~30 Hz'},
     ],
-    tags: ['VLA', 'SmolVLA', 'Isaac Sim', 'Isaac Lab Mimic', 'Bimanual', 'Sim-to-Real', 'OpenArm'],
+    tags: ['VLA', 'SmolVLA', 'Isaac Sim', 'Isaac Lab Mimic', 'Bimanual', 'Sim-to-Real', 'GR00T N1.7', 'OpenArm'],
     youtubeId: '4DKriauQ05g',
   },
   {
