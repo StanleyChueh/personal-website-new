@@ -46,11 +46,13 @@ export type SectionId = (typeof SectionId)[keyof typeof SectionId];
 export const heroData: Hero = {
   imageSrc: heroImage,
   videoSrcs: [
-    '/videos/hero-openarm-battery.mp4',
-    '/videos/hero-franka-drawer.mp4',
-    '/videos/hero-openarm.mp4',
-    '/videos/hero-franka-teleop.mp4',
-    '/videos/hero-triceratops.mp4',
+    // Order matters: the first clip is what every visitor sees first, and the poster image
+    // (src/images/hero-poster.jpg) is its first frame so there is no visible jump when it starts.
+    '/videos/hero-openarm-battery.mp4', // OpenArm battery insertion (GR00T N1.7)
+    '/videos/hero-franka-drawer.mp4', // Franka opens drawer (ACT)
+    '/videos/hero-franka-teleop.mp4', // Franka VR teleoperation
+    '/videos/hero-openarm.mp4', // OpenArm Pringles handover
+    '/videos/hero-triceratops.mp4', // Triceratops visual navigation
   ],
   name: 'Stanley Chueh 闕楷宸',
   description: (
@@ -136,7 +138,7 @@ export const featuredProjects: FeaturedProject[] = [
     metrics: [
       {label: 'Demos', value: '~100 / task'},
       {label: 'Control rate', value: '~10 Hz'},
-      {label: 'Tasks', value: 'Drawer-opening, pick-and-place'},
+      {label: 'Tasks', value: 'Drawer opening, pick-and-place'},
       {label: 'Deployed on', value: 'Real Franka Emika Panda'},
     ],
     tags: ['Franka Panda', 'ACT', 'Teleoperation', 'GELLO', 'ROS', 'LeRobot'],
@@ -156,7 +158,7 @@ export const featuredProjects: FeaturedProject[] = [
       {label: 'Platform', value: 'Triceratops quadruped'},
       {label: 'Deployed on', value: 'Real robot, indoor nav'},
     ],
-    tags: ['Visual SLAM', 'AprilTag', 'RGB-D', 'ROS2', 'Autonomous Navigation'],
+    tags: ['Visual SLAM', 'AprilTag', 'RGB-D', 'ROS 2', 'Autonomous Navigation'],
     youtubeId: 'X7kAB2d0PGs',
   },
   {
@@ -165,8 +167,8 @@ export const featuredProjects: FeaturedProject[] = [
     title: 'Vision-Only USV Fleet Formation in Rain and Darkness',
     subtitle: 'Unity Simulation',
     tagline:
-      'Follower boats hold formation using only a camera and a Kalman filter, with no leader telemetry, speed sensor or GPS. Tested in a Unity simulation.',
-    pipeline: ['Auto-labelled YOLOv8 detector', 'Vision-only Kalman filter', 'Speed and steering control', 'Unity simulation'],
+      'Follower boats hold formation using only a camera and a Kalman filter, with no leader telemetry, speed sensor, or GPS. Tested in a Unity simulation.',
+    pipeline: ['Auto-labeled YOLOv8 detector', 'Vision-only Kalman filter', 'Speed and steering control', 'Unity simulation'],
     metrics: [
       {label: 'Formation error, dark storm', value: '3.5 m vs 7.1 m Kalman OFF'},
       {label: 'Recovery after 2 s box loss', value: '1.2 s vs 5.0 s'},
@@ -188,7 +190,7 @@ export const portfolioGroups: PortfolioGroup[] = [
     items: [
       {
         title: 'Imitation Learning (ACT) on the Koch Arm',
-        description: 'Collecting demonstration data through teleoperation.',
+        description: 'Training an ACT policy on a low-cost arm from teleoperated demonstrations.',
         url: '/projects/koch-imitation-learning',
         // video: '/videos/koch_open_drawer.mp4',
         youtubeId: 'Szx_Pt8DylI',
@@ -213,7 +215,7 @@ export const portfolioGroups: PortfolioGroup[] = [
       },
       {
         title: 'Multi-Map Switching System for Robot Navigation',
-        description: 'Multi-map switching system for TurtleBot navigation.',
+        description: 'Switching between maps during autonomous TurtleBot3 navigation, triggered by AprilTag markers.',
         url: '/projects/turtlebot-multi-map-nav',
         youtubeId: 'cTmAIjYQQr8',
       },
@@ -230,11 +232,14 @@ export const education: TimelineItem[] = [
     location: 'Taipei Tech',
     title: 'M.S. in Electrical Engineering',
     content: (
-      <p>
-        Research interests include Vision-Language-Action (VLA) models and mechanistic interpretability — studying the
-        internal representations associated with successful and failed robot behaviors, and how they might be used to
-        better understand or steer learned policies (Overall GPA: 4.0).
-      </p>
+      <>
+        <p>
+          Research interests include Vision-Language-Action (VLA) models and mechanistic interpretability — studying the
+          internal representations associated with successful and failed robot behaviors, and how they might be used to
+          better understand or steer learned policies.
+        </p>
+        <p className="mt-2 text-sm font-medium">GPA: 4.0 / 4.0  · Rank: 2/131 (top 1.5%)</p>
+      </>
     ),
   },
   {
@@ -242,9 +247,10 @@ export const education: TimelineItem[] = [
     location: 'Taipei Tech',
     title: 'B.S. in Electrical Engineering',
     content: (
-      <p>
-        Focus: image processing, data augmentation for computer vision, and robot navigation (Overall GPA: 3.72).
-      </p>
+      <>
+        <p>Focus: image processing, data augmentation for computer vision, and robot navigation.</p>
+        <p className="mt-2 text-sm font-medium">GPA: 3.72 / 4.0</p>
+      </>
     ),
   },
 ];
@@ -267,7 +273,7 @@ export const experience: TimelineItem[] = [
     title: 'Research Assistant',
     content: (
       <p>
-        Assisted in developing an autonomous image recognition system, using data augmentation and model training to
+        Helped develop an automated image recognition system, using data augmentation and model training to
         deploy custom image recognition models on edge devices.
       </p>
     ),
@@ -312,7 +318,7 @@ export const contact: ContactSection = {
  * Social items
  */
 export const socialLinks: Social[] = [
-  {label: 'Github', Icon: GithubIcon, href: 'https://github.com/StanleyChueh'},
-  {label: 'Youtube', Icon: YoutubeIcon, href: 'https://www.youtube.com/@Stanley_Chueh'},
+  {label: 'GitHub', Icon: GithubIcon, href: 'https://github.com/StanleyChueh'},
+  {label: 'YouTube', Icon: YoutubeIcon, href: 'https://www.youtube.com/@Stanley_Chueh'},
   {label: 'LinkedIn', Icon: LinkedInIcon, href: 'https://www.linkedin.com/in/stanley-chueh'},
 ];

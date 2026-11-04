@@ -11,31 +11,39 @@ const CROSSFADE_MS = 900;
 
 const Hero: FC = memo(() => {
   const {imageSrc, videoSrcs, name, description, actions} = heroData;
-  const [allowMotion, setAllowMotion] = useState(false);
   const [activeSlot, setActiveSlot] = useState<0 | 1>(0);
   const slotRefs = [useRef<HTMLVideoElement>(null), useRef<HTMLVideoElement>(null)];
   const nextClipRef = useRef(0);
-
-  useEffect(() => {
-    const query = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setAllowMotion(!query.matches);
-  }, []);
+  const hasVideos = !!videoSrcs && videoSrcs.length > 0;
 
   // Two <video> elements are always mounted and swap opacity to crossfade;
   // the hidden slot is always pre-loaded with the next clip before it's needed,
   // so switching clips never unmounts/remounts a <video> (which was causing a
   // hard cut and briefly exposing the poster image underneath).
+  //
+  // Slot 0 gets the first clip's src directly in the server-rendered HTML, so the browser starts
+  // downloading it while the page is still loading, instead of waiting for JavaScript to start.
+  // Until it can play, the poster image (the first clip's first frame) shows through.
   useEffect(() => {
-    if (!allowMotion || !videoSrcs || videoSrcs.length === 0) {
+    if (!videoSrcs || videoSrcs.length === 0) {
       return;
     }
 
     const current = slotRefs[0].current;
     const upcoming = slotRefs[1].current;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      // Videos are also hidden via CSS (motion-reduce:hidden); stop the download/playback too.
+      current?.pause();
+      current?.removeAttribute('src');
+      current?.load();
+      return;
+    }
+
+    current?.play().catch(() => {});
+    // `autoPlay` is only for the very first clip. Turn it off now, or this slot would start playing each
+    // later clip as soon as it's preloaded in the background, so that clip would be nearly over when it fades in.
     if (current) {
-      current.src = videoSrcs[0];
-      current.currentTime = 0;
-      current.play().catch(() => {});
+      current.autoplay = false;
     }
     if (upcoming && videoSrcs.length > 1) {
       upcoming.src = videoSrcs[1];
@@ -44,7 +52,7 @@ const Hero: FC = memo(() => {
     nextClipRef.current = videoSrcs.length > 1 ? 2 % videoSrcs.length : 0;
     setActiveSlot(0);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [allowMotion, videoSrcs]);
+  }, [videoSrcs]);
 
   const handleEnded = (slot: 0 | 1) => () => {
     if (!videoSrcs || videoSrcs.length <= 1 || slot !== activeSlot) {
@@ -88,22 +96,25 @@ const Hero: FC = memo(() => {
             priority
             src={imageSrc}
           />
-          {allowMotion && videoSrcs && videoSrcs.length > 0 && (
+          {hasVideos && (
             <>
               <video
+                autoPlay
                 className={classNames(
-                  'absolute z-0 h-full w-full object-cover transition-opacity ease-linear',
+                  'absolute z-0 h-full w-full object-cover transition-opacity ease-linear motion-reduce:hidden',
                   activeSlot === 0 ? 'opacity-100' : 'opacity-0',
                 )}
                 muted
                 onEnded={handleEnded(0)}
                 playsInline
+                preload="auto"
                 ref={slotRefs[0]}
+                src={videoSrcs[0]}
                 style={{transitionDuration: `${CROSSFADE_MS}ms`}}
               />
               <video
                 className={classNames(
-                  'absolute z-0 h-full w-full object-cover transition-opacity ease-linear',
+                  'absolute z-0 h-full w-full object-cover transition-opacity ease-linear motion-reduce:hidden',
                   activeSlot === 1 ? 'opacity-100' : 'opacity-0',
                 )}
                 muted

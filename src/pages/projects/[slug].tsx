@@ -22,7 +22,7 @@ const frankaContribution = {
     'ACT (Action Chunking Transformer)',
     'GELLO',
     'Franka ROS',
-    'Avp_teleoperate (Vision Pro teleop reference)',
+    'xr_teleoperate (Vision Pro teleoperation reference)',
   ],
 };
 
@@ -52,7 +52,7 @@ const triceratopsContribution = {
 const usvFormationContribution = {
   mine: [
     'Built the Unity three-boat fleet simulation: hull response to waves, stern wakes, rain, fog and night conditions',
-    'Developed the vision-based follower controller and the YOLOv8 detector, including an auto-labelled dataset from the simulator',
+    'Developed the vision-based follower controller and the YOLOv8 detector, including an auto-labeled dataset from the simulator',
     'Designed the vision-only Kalman filter that estimates range and leader speed from the camera, and the experiments testing it',
   ],
   external: ['Unity 2022.3', 'Suimono water system', 'Ultralytics YOLOv8'],
@@ -116,7 +116,7 @@ const projects: Record<
               src="/images/portfolio/lerobot-pipeline-koch.png"
             />
             <p className="text-sm text-gray-400 text-center">
-              LeRobot Pipeline: Training imitation learning models by Koch robot
+              LeRobot pipeline for training imitation learning models on the Koch arm
             </p>
           </div>
         ),
@@ -131,12 +131,12 @@ const projects: Record<
             <p>
               We use the <strong>LeRobot dataset format</strong>, which stores episodes as Parquet files. Since the
               leader and follower arms share the same joint names, <strong>observation</strong> and{' '}
-              <strong>action</strong> use the identical joint-name schema below, plus MP4 videos from the top and front
+              <strong>action</strong> use the same joint-name schema below, plus MP4 videos from the top and front
               cameras.
             </p>
 
             <div className="bg-gray-800 rounded-lg p-4 mt-4 font-mono text-sm">
-              <p className="text-green-400 mb-2"># Robot Joint States (6-DOF, shared by observation &amp; action)</p>
+              <p className="text-green-400 mb-2"># Robot Joint States (6-DoF, shared by observation &amp; action)</p>
               <ul className="text-gray-300 space-y-1 ml-4">
                 <li>"shoulder_pan.pos"</li>
                 <li>"shoulder_lift.pos"</li>
@@ -213,24 +213,6 @@ const projects: Record<
                   )
                 </p>
               </div>
-              <div className="grid md:grid-cols-2 gap-4 mt-4">
-                <div>
-                  <h4 className="text-sm font-semibold text-green-400 mb-2">✅ Strengths</h4>
-                  <ul className="text-sm space-y-1 text-gray-300">
-                    <li>• Fast training (no VLM backbone)</li>
-                    <li>• Lightweight (~25M parameters)</li>
-                    <li>• Good for single-task learning</li>
-                  </ul>
-                </div>
-                <div>
-                  <h4 className="text-sm font-semibold text-red-400 mb-2">⚠️ Limitations</h4>
-                  <ul className="text-sm space-y-1 text-gray-300">
-                    <li>• No language understanding</li>
-                    <li>• Requires task-specific training</li>
-                    <li>• Limited generalization</li>
-                  </ul>
-                </div>
-              </div>
             </div>
           </div>
         ),
@@ -241,10 +223,10 @@ const projects: Record<
           <div className="space-y-4">
             <p>The trained model is deployed on the robot for real-time inference and autonomous task execution.</p>
             {/* Task Setup Video */}
-            <h3 className="text-lg font-semibold text-white mt-6">Real-time Inference</h3>
+            <h3 className="text-lg font-semibold text-white mt-6">Real-Time Inference</h3>
             <p>
-              The model runs at <strong>~30Hz</strong>, predicting action chunks that are executed by the robot
-              controller in real-time.
+              The model runs at <strong>~30 Hz</strong>, predicting action chunks that are executed by the robot
+              controller in real time.
             </p>
 
             {/* Videos Grid */}
@@ -292,7 +274,7 @@ const projects: Record<
       },
     ],
     links: [
-      {label: 'GitHub', url: 'https://github.com/huggingface/lerobot.git'},
+      {label: 'LeRobot', url: 'https://github.com/huggingface/lerobot.git'},
       {label: 'ACT Paper (Reference)', url: 'https://arxiv.org/abs/2304.13705'},
     ],
   },
@@ -313,9 +295,8 @@ const projects: Record<
         title: 'Overview',
         content: (
           <p>
-            In our previous work, we showed that a low-cost robotic arm can learn from human demonstrations with the{' '}
-            <strong>Action Chunking Transformer (ACT)</strong>. In this project, we transfer that approach to the{' '}
-            <strong>Franka Emika Panda</strong>.
+            In this project, we apply the <strong>Action Chunking Transformer (ACT)</strong> to the{' '}
+            <strong>Franka Emika Panda</strong> so that it learns manipulation tasks from human demonstrations.
           </p>
         ),
       },
@@ -325,7 +306,7 @@ const projects: Record<
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
             <ProjectMetric label="Demonstrations" value="~100 / task" />
             <ProjectMetric label="Control rate" value="~10 Hz" />
-            <ProjectMetric label="Tasks" value="Drawer-opening, pick-and-place" />
+            <ProjectMetric label="Tasks" value="Drawer opening, pick-and-place" />
             <ProjectMetric label="Deployed on" value="Real Franka Emika Panda" />
           </div>
         ),
@@ -342,7 +323,7 @@ const projects: Record<
 
             <h3 className="text-lg font-semibold text-white mt-6">Dataset Format</h3>
             <p>
-              We use the <strong>same LeRobot dataset format</strong>, which stores episodes as Parquet files, plus MP4
+              We use the <strong>LeRobot dataset format</strong>, which stores episodes as Parquet files, plus MP4
               videos from the front and wrist cameras.
             </p>
 
@@ -366,7 +347,7 @@ const projects: Record<
               </ul>
             </div>
             <p className="text-sm text-gray-400 text-center mt-2">
-              LeRobot dataset structure with end-effector position, orientation, gripper state, and camera observations.
+              LeRobot dataset structure with end-effector position, orientation, gripper state, and camera observations
             </p>
 
             <h3 className="text-lg font-semibold text-white mt-6">Control Method</h3>
@@ -384,7 +365,7 @@ const projects: Record<
                 target="_blank">
                 GELLO project
               </a>{' '}
-              to mirror the same leader-follower method used for the Koch robot's data collection. We use joint
+              to reproduce the leader-follower setup we used for data collection on the Koch arm. We use joint
               impedance control for the Franka Emika Panda via{' '}
               <a
                 className="text-blue-400 hover:underline"
@@ -412,7 +393,7 @@ const projects: Record<
 
             <h4 className="text-lg font-semibold text-white mt-6">Previous Control Method</h4>
             <p>
-              Previously, we employed <strong>Vision Pro</strong> to control the Franka Emika Panda. Vision Pro tracks
+              Previously, we used an <strong>Apple Vision Pro</strong> to control the Franka Emika Panda. Vision Pro tracks
               the operator's hand and maps its relative motion to the relative motion of the robot's end effector.
             </p>
             <p>
@@ -420,15 +401,15 @@ const projects: Record<
               more useful for bimanual robots.
             </p>
             <p className="text-sm text-gray-400">
-              Detail: we were inspired by Unitree Robotics'{' '}
+              Detail: We were inspired by Unitree Robotics'{' '}
               <a
                 className="text-blue-400 hover:underline"
                 href="https://github.com/unitreerobotics/xr_teleoperate.git"
                 rel="noopener noreferrer"
                 target="_blank">
-                Avp_teleoperate
+                xr_teleoperate (formerly avp_teleoperate)
               </a>
-              , which also uses Vision Pro for data collection. We used the same method in the early stage of data
+              , which also uses the Vision Pro for data collection. We used this method in the early stage of data
               collection, before switching to the leader-follower teleoperation method.
             </p>
             <div className="aspect-video mt-4">
@@ -484,24 +465,6 @@ const projects: Record<
                   )
                 </p>
               </div>
-              <div className="grid md:grid-cols-2 gap-4 mt-4">
-                <div>
-                  <h4 className="text-sm font-semibold text-green-400 mb-2">✅ Strengths</h4>
-                  <ul className="text-sm space-y-1 text-gray-300">
-                    <li>• Fast training (no VLM backbone)</li>
-                    <li>• Lightweight (~25M parameters)</li>
-                    <li>• Good for single-task learning</li>
-                  </ul>
-                </div>
-                <div>
-                  <h4 className="text-sm font-semibold text-red-400 mb-2">⚠️ Limitations</h4>
-                  <ul className="text-sm space-y-1 text-gray-300">
-                    <li>• No language understanding</li>
-                    <li>• Requires task-specific training</li>
-                    <li>• Limited generalization</li>
-                  </ul>
-                </div>
-              </div>
             </div>
           </div>
         ),
@@ -512,10 +475,10 @@ const projects: Record<
           <div className="space-y-4">
             <p>The trained model is deployed on the robot for real-time inference and autonomous task execution.</p>
             {/* Task Setup Video */}
-            <h3 className="text-lg font-semibold text-white mt-6">Real-time Inference</h3>
+            <h3 className="text-lg font-semibold text-white mt-6">Real-Time Inference</h3>
             <p>
-              The model runs at <strong>~10Hz</strong>, predicting action chunks that are executed by the robot
-              controller in real-time.
+              The model runs at <strong>~10 Hz</strong>, predicting action chunks that are executed by the robot
+              controller in real time.
             </p>
 
             {/* Videos Grid */}
@@ -577,7 +540,7 @@ const projects: Record<
       },
     ],
     links: [
-      {label: 'GitHub', url: 'https://github.com/huggingface/lerobot.git'},
+      {label: 'LeRobot', url: 'https://github.com/huggingface/lerobot.git'},
       {label: 'ACT Paper (Reference)', url: 'https://arxiv.org/abs/2304.13705'},
       {label: 'Franka ROS', url: 'https://github.com/frankaemika/franka_ros'},
       {label: 'GELLO', url: 'https://arxiv.org/abs/2309.13037'},
@@ -602,10 +565,6 @@ const projects: Record<
         content: (
           <div>
             <p>
-              In our previous work, we demonstrated how the Action Chunking Transformer (ACT) enables robotic arms to
-              learn from human demonstrations, but ACT cannot take language instructions as input.
-            </p>
-            <p>
               This project shows how robotic arms can learn with <strong>Vision-Language-Action (VLA)</strong> models
               such as{' '}
               <a
@@ -625,20 +584,20 @@ const projects: Record<
         content: (
           <div className="space-y-4">
             <p>
-              In data collection, we use the same setup as the previous projects, but we also collect language
-              instructions along with the demonstrations.
+              For data collection, we use the same setup as in the previous project, but we also record a language
+              instruction with each demonstration.
             </p>
 
             <h3 className="text-lg font-semibold text-white mt-6">Dataset Format</h3>
             <p>
               We use the <strong>LeRobot dataset format</strong>, which stores episodes as Parquet files. Since the
               leader and follower arms share the same joint names, <strong>observation</strong> and{' '}
-              <strong>action</strong> use the identical joint-name schema below, plus MP4 videos from the top and front
+              <strong>action</strong> use the same joint-name schema below, plus MP4 videos from the top and front
               cameras.
             </p>
 
             <div className="bg-gray-800 rounded-lg p-4 mt-4 font-mono text-sm">
-              <p className="text-green-400 mb-2"># Robot Joint States (6-DOF, shared by observation &amp; action)</p>
+              <p className="text-green-400 mb-2"># Robot Joint States (6-DoF, shared by observation &amp; action)</p>
               <ul className="text-gray-300 space-y-1 ml-4">
                 <li>"shoulder_pan.pos"</li>
                 <li>"shoulder_lift.pos"</li>
@@ -692,8 +651,9 @@ const projects: Record<
             <div className="bg-gray-800/50 rounded-lg p-5 border border-gray-700">
               <h3 className="text-xl font-bold text-blue-400 mb-3">SmolVLA (Small Vision-Language-Action Model)</h3>
               <p className="mb-3">
-                Unlike common VLA models that use large vision-language backbones, SmolVLA is a lightweight model
-                designed for fast training and inference on robotic arms.
+                Unlike most VLA models, which build on large vision-language backbones, SmolVLA pairs a compact
+                vision-language model with a lightweight action expert (about 450M parameters in total), so it trains
+                and runs quickly on consumer hardware.
               </p>
               <div className="my-4">
                 <img
@@ -713,23 +673,6 @@ const projects: Record<
                   )
                 </p>
               </div>
-              <div className="grid md:grid-cols-2 gap-4 mt-4">
-                <div>
-                  <h4 className="text-sm font-semibold text-green-400 mb-2">✅ Strengths</h4>
-                  <ul className="text-sm space-y-1 text-gray-300">
-                    <li>• Fast training (lightweight architecture)</li>
-                    <li>• Resource-efficient (lightweight inference)</li>
-                    <li>• Smooth action generation (interleaved self- and cross-attention)</li>
-                  </ul>
-                </div>
-                <div>
-                  <h4 className="text-sm font-semibold text-red-400 mb-2">⚠️ Limitations</h4>
-                  <ul className="text-sm space-y-1 text-gray-300">
-                    <li>• Poor zero-shot generalization</li>
-                    <li>• Not optimized for cross-embodiment transfer</li>
-                  </ul>
-                </div>
-              </div>
             </div>
           </div>
         ),
@@ -740,7 +683,7 @@ const projects: Record<
           <div className="space-y-4">
             <p>The trained model is deployed on the robot for real-time inference and autonomous task execution.</p>
             {/* Task Setup Video */}
-            <h3 className="text-lg font-semibold text-white mt-6">Real-time Inference</h3>
+            <h3 className="text-lg font-semibold text-white mt-6">Real-Time Inference</h3>
             <p>
               The model runs at <strong>~30 Hz</strong>, predicting actions that the robot controller executes in real
               time.
@@ -806,7 +749,7 @@ const projects: Record<
       },
     ],
     links: [
-      {label: 'GitHub', url: 'https://github.com/huggingface/lerobot.git'},
+      {label: 'LeRobot', url: 'https://github.com/huggingface/lerobot.git'},
       {label: 'SmolVLA Paper (Reference)', url: 'https://arxiv.org/abs/2506.01844'},
     ],
   },
@@ -828,10 +771,7 @@ const projects: Record<
         content: (
           <div className="space-y-4">
             <p>
-              In our previous work, we demonstrated how Action Chunking Transformer (ACT) and SmolVLA enable robotic
-              arms to learn from human demonstrations and language instructions, but those projects used low-cost,
-              single-arm robots, and all models were trained on real-world data. In this project, we explore training
-              VLAs entirely in simulation on a bimanual robot (OpenArm) and transferring them to the real world.
+              In this project, we explore training VLAs entirely in simulation on a bimanual robot (OpenArm) and transferring them to the real world.
             </p>
             <img
               alt="Real2Sim2Real pipeline"
@@ -860,7 +800,7 @@ const projects: Record<
         content: <ContributionSection {...openArmContribution} />,
       },
       {
-        title: '1. Teleoperation - Isaac Sim',
+        title: '1. Teleoperation in Isaac Sim',
         content: (
           <div className="space-y-4">
             <p>
@@ -876,7 +816,7 @@ const projects: Record<
             </p>
 
             <div className="bg-gray-800 rounded-lg p-4 mt-4 font-mono text-sm">
-              <p className="text-green-400 mb-2"># Robot Joint States (16-DOF)</p>
+              <p className="text-green-400 mb-2"># Robot Joint States (16-DoF)</p>
               <ul className="text-gray-300 space-y-1 ml-4">
                 <li>"LJ1.pos"</li>
                 <li>"LJ2.pos"</li>
@@ -908,7 +848,7 @@ const projects: Record<
 
             <h3 className="text-lg font-semibold text-white mt-6">Control Method</h3>
             <p>
-              Demonstrations are collected via <strong>teleoperation</strong> using Meta Quest Pro in Isaac Sim.
+              Demonstrations are collected via <strong>teleoperation</strong> using a Meta Quest Pro headset in Isaac Sim.
             </p>
             <div className="aspect-video mt-4">
               <iframe
@@ -924,17 +864,18 @@ const projects: Record<
               />
             </div>
             <p className="text-sm text-gray-400 text-center">
-              VR teleoperation with Meta Quest Pro for data collection, reference:{' '}
+              VR teleoperation with a Meta Quest Pro for data collection (reference:{' '}
               <a
                 className="text-blue-400 hover:underline"
                 href="https://github.com/enactic/dora-openarm-data-collection.git"
                 rel="noopener noreferrer"
                 target="_blank">
-                [GitHub]
+                GitHub
               </a>
+              )
             </p>
 
-            <h3 className="text-lg font-semibold text-white mt-6">Source dataset</h3>
+            <h3 className="text-lg font-semibold text-white mt-6">Source Dataset</h3>
             <p>
               The collected dataset is available on{' '}
               <a
@@ -956,7 +897,7 @@ const projects: Record<
         ),
       },
       {
-        title: '2. Dataset Generation - Isaac Sim',
+        title: '2. Dataset Generation in Isaac Sim',
         content: (
           <div className="space-y-4">
             <p>
@@ -966,7 +907,7 @@ const projects: Record<
             </p>
 
             <h3 className="text-lg font-semibold text-white mt-6">Dataset Annotation</h3>
-            <p>For dataset generation with Isaac Lab Mimic, each source episode must first be annotated into subtasks.</p>
+            <p>For dataset generation with Isaac Lab Mimic, each source episode must first be segmented into subtasks.</p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-4">
               <div className="space-y-4 md:col-span-2">
                 <h4 className="text-base font-semibold text-white">Right arm</h4>
@@ -1017,8 +958,9 @@ const projects: Record<
             <h3 className="text-lg font-semibold text-white mt-6">Dataset Generation</h3>
 
             <p>
-              After annotating the source dataset, we use Isaac Lab Mimic to generate a large-scale dataset by
-              randomizing the Pringles can's position, size, and texture, as well as the lighting and background.
+              Isaac Lab Mimic then adapts each annotated subtask segment to new object poses and stitches the segments
+              into new demonstrations, while the Pringles can's position, size, and texture, as well as the lighting and
+              background, are randomized.
             </p>
             <div className="mt-4">
               <video
@@ -1032,11 +974,11 @@ const projects: Record<
               />
             </div>
             <p className="text-sm text-gray-400 text-center mt-2">
-              Domain randomization in Isaac Lab Mimic introduces varied lighting and backgrounds to improve dataset
+              Domain randomization of lighting and backgrounds during Isaac Lab Mimic generation increases dataset
               diversity.{' '}
               <a
                 className="text-blue-400 hover:underline"
-                href="https://huggingface.co/ethanCSL/openarm_visuomotor_VR_pringles_V14_background_30hz"
+                href="https://huggingface.co/datasets/ethanCSL/openarm_visuomotor_VR_pringles_V14_background_30hz"
                 rel="noopener noreferrer"
                 target="_blank">
                 Dataset
@@ -1050,7 +992,7 @@ const projects: Record<
         content: (
           <div className="space-y-6">
             <p>
-              After generating enough diverse data, we train a VLA model (SmolVLA) to predict robot actions from visual
+              After generating a sufficiently diverse dataset, we train a VLA model (SmolVLA) to predict robot actions from visual
               observations and language instructions.
             </p>
 
@@ -1058,8 +1000,9 @@ const projects: Record<
             <div className="bg-gray-800/50 rounded-lg p-5 border border-gray-700">
               <h3 className="text-xl font-bold text-blue-400 mb-3">SmolVLA (Small Vision-Language-Action Model)</h3>
               <p className="mb-3">
-                Unlike common VLA models that use large vision-language backbones, SmolVLA is a lightweight model
-                designed for fast training and inference on robotic arms.
+                Unlike most VLA models, which build on large vision-language backbones, SmolVLA pairs a compact
+                vision-language model with a lightweight action expert (about 450M parameters in total), so it trains
+                and runs quickly on consumer hardware.
               </p>
               <div className="my-4">
                 <img
@@ -1078,23 +1021,6 @@ const projects: Record<
                   </a>
                   )
                 </p>
-              </div>
-              <div className="grid md:grid-cols-2 gap-4 mt-4">
-                <div>
-                  <h4 className="text-sm font-semibold text-green-400 mb-2">✅ Strengths</h4>
-                  <ul className="text-sm space-y-1 text-gray-300">
-                    <li>• Fast training (lightweight architecture)</li>
-                    <li>• Resource-efficient (lightweight inference)</li>
-                    <li>• Smooth action generation (interleaved self- and cross-attention)</li>
-                  </ul>
-                </div>
-                <div>
-                  <h4 className="text-sm font-semibold text-red-400 mb-2">⚠️ Limitations</h4>
-                  <ul className="text-sm space-y-1 text-gray-300">
-                    <li>• Poor zero-shot generalization</li>
-                    <li>• Not optimized for cross-embodiment transfer</li>
-                  </ul>
-                </div>
               </div>
             </div>
           </div>
@@ -1131,7 +1057,7 @@ const projects: Record<
                   />
                 </div>
                 <p className="text-sm text-gray-400 text-center mt-2">
-                  Autonomous execution after training{' '}
+                  Autonomous execution in Isaac Sim{' '}
                   <a
                     className="text-blue-400 hover:underline"
                     href="https://huggingface.co/datasets/ethanCSL/openarm_visuomotor_VR_pringles_V14_background_30hz"
@@ -1145,7 +1071,7 @@ const projects: Record<
 
             <h3 className="text-lg font-semibold text-white mt-6">Real-World Deployment</h3>
             <p>
-              On the real robot, the policy reaches around 40% success over 10 rollouts, also running at{' '}
+              On the real robot, the policy succeeds in 4 of 10 rollouts (40%), also running at{' '}
               <strong>~30 Hz</strong>.
             </p>
             {/* YouTube Video */}
@@ -1184,7 +1110,7 @@ const projects: Record<
         content: (
           <div className="space-y-4">
             <p>
-              Next, we tested a stronger VLA model, <strong>GR00T N1.7</strong>, on a harder, contact-rich task: picking
+              We are now testing a stronger VLA model, <strong>GR00T N1.7</strong>, on a harder, contact-rich task: picking
               up a battery and inserting it into a slot. Unlike the sim-to-real pipeline above, this policy is trained
               on <strong>real-world demonstrations</strong> collected on the OpenArm.
             </p>
@@ -1203,7 +1129,7 @@ const projects: Record<
 
             <h3 className="text-lg font-semibold text-white mt-6">Autonomous Rollout (1x speed)</h3>
             <p>
-              The policy carries out the approach, grasp, reorientation and placement on its own. This is work in
+              The policy carries out the approach, grasp, reorientation, and placement on its own. This is work in
               progress: most failures happen at the very last step, where the battery lands in the slot but is not
               pressed in firmly.
             </p>
@@ -1265,7 +1191,7 @@ const projects: Record<
     ],
     links: [
       {label: 'LeRobot', url: 'https://github.com/huggingface/lerobot.git'},
-      {label: 'OpenArm IsaacLab', url: 'https://github.com/StanleyChueh/IsaacLab.git'},
+      {label: 'OpenArm Isaac Lab', url: 'https://github.com/StanleyChueh/IsaacLab.git'},
       {label: 'OpenArm VR', url: 'https://github.com/StanleyChueh/dora-openarm-data-collection.git'},
       {label: 'OpenArm Real-World Deployment', url: 'https://github.com/StanleyChueh/lerobot_openarm.git'},
       {label: 'Related: Imitation Learning on Franka Panda', url: '/projects/franka-imitation-learning'},
@@ -1317,8 +1243,8 @@ const projects: Record<
           <div className="space-y-4">
             <p>
               We implement Hybrid A*, which extends grid-based A* by searching over continuous robot states while
-              incorporating kinematic constraints, producing smoother and more feasible paths than conventional
-              grid-based A*.
+              incorporating kinematic constraints, producing smoother paths that respect the robot's kinematic constraints, unlike
+              conventional grid-based A*.
             </p>
             <div className="my-4 flex justify-center">
               <div className="max-w-2xl w-full">
@@ -1373,7 +1299,7 @@ const projects: Record<
         ),
       },
       {
-        title: 'Multi-map Switching System',
+        title: 'Multi-Map Switching System',
         content: (
           <div className="space-y-4">
             <p>
@@ -1381,15 +1307,15 @@ const projects: Record<
               based on the current environment and task requirements.
             </p>
             <p>
-              The system is integrated with{' '}
+              The system is integrated with a{' '}
               <a
                 className="text-blue-400 hover:underline"
-                href="https://docs.ros.org/en/humble/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Services/Understanding-ROS2-Services.html"
+                href="https://docs.ros.org/en/humble/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Actions/Understanding-ROS2-Actions.html"
                 rel="noopener noreferrer"
                 target="_blank">
-                ROS2 Action Server
+                ROS 2 action server
               </a>{' '}
-              and{' '}
+              and the{' '}
               <a
                 className="text-blue-400 hover:underline"
                 href="https://docs.nav2.org/"
@@ -1425,7 +1351,7 @@ const projects: Record<
                 <video autoPlay className="w-full rounded-lg shadow-lg" loop muted playsInline>
                   <source src="/videos/Load_map1.mp4" type="video/mp4" />
                 </video>
-                <p className="text-sm text-gray-400 text-center mt-2">Loading map 1 & initial pose</p>
+                <p className="text-sm text-gray-400 text-center mt-2">Loading map 1 and setting the initial pose</p>
               </div>
               <div>
                 <video autoPlay className="w-full rounded-lg shadow-lg" loop muted playsInline>
@@ -1450,23 +1376,23 @@ const projects: Record<
         ),
       },
       {
-        title: 'ROS2 Action',
+        title: 'ROS 2 Action Server',
         content: (
           <div className="space-y-4">
             <p>
-              The multi-map switching system is implemented using{' '}
+              The multi-map switching system is implemented using a{' '}
               <a
                 className="text-blue-400 hover:underline"
-                href="https://docs.ros.org/en/humble/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Services/Understanding-ROS2-Services.html"
+                href="https://docs.ros.org/en/humble/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Actions/Understanding-ROS2-Actions.html"
                 rel="noopener noreferrer"
                 target="_blank">
-                ROS2 Action Server
+                ROS 2 action server
               </a>
               , allowing for asynchronous map loading and navigation execution.
             </p>
             <div className="my-4 flex justify-center">
               <img
-                alt="ROS2 Action Server implementation for multi-map switching"
+                alt="ROS 2 action server implementation for multi-map switching"
                 className="w-full rounded-lg shadow-lg"
                 src="/images/portfolio/Action-SingleActionClient.gif"
               />
@@ -1475,7 +1401,7 @@ const projects: Record<
         ),
       },
       {
-        title: 'Real-world Deployment',
+        title: 'Real-World Deployment',
         content: (
           <div className="space-y-4">
             <p>
@@ -1545,7 +1471,7 @@ const projects: Record<
     ],
     links: [
       {label: 'GitHub', url: 'https://github.com/StanleyChueh/Multi_map_navigation.git'},
-      {label: 'ROS2', url: 'https://docs.ros.org/en/humble/index.html'},
+      {label: 'ROS 2', url: 'https://docs.ros.org/en/humble/index.html'},
       {label: 'Nav2', url: 'https://docs.nav2.org/'},
       {label: 'Related: Hybrid A* Algorithm for TurtleBot Navigation', url: '/projects/turtlebot-nav'},
     ],
@@ -1554,7 +1480,7 @@ const projects: Record<
   // Project 7(Autonomous Visual Navigation System Development for triceratops)
   'triceratops-nav': {
     title: 'Visual Navigation for the Triceratops Quadruped',
-    description: 'A visual SLAM and AprilTag-based navigation system for autonomous indoor navigation on the Triceratops quadruped.',
+    description: 'A visual SLAM and AprilTag-based system for autonomous indoor navigation on the Triceratops quadruped.',
     image: 'https://stanleychueh.com/images/portfolio/triceratops.png',
     videos: [{src: '/videos/triceratops_visual_nav.mp4', caption: 'Visual navigation demo'}],
     images: [
@@ -1567,8 +1493,8 @@ const projects: Record<
         title: 'Overview',
         content: (
           <p>
-            This project demonstrates how the Triceratops robot uses a visual navigation system to navigate indoor
-            environments, with Visual SLAM and AprilTag localization for accurate pose estimation and map building.
+            This project shows how the Triceratops robot navigates indoor environments autonomously, using Visual SLAM
+            for mapping and localization and AprilTag markers for accurate pose estimation.
           </p>
         ),
       },
@@ -1671,7 +1597,7 @@ const projects: Record<
         ),
       },
       {
-        title: 'AprilTag-assisted Localization',
+        title: 'AprilTag-Assisted Localization',
         content: (
           <div className="space-y-4">
             <p>
@@ -1757,7 +1683,7 @@ const projects: Record<
         ),
       },
       {
-        title: 'Real-world Deployment',
+        title: 'Real-World Deployment',
         content: (
           <div className="space-y-4">
             <p>
@@ -1791,17 +1717,17 @@ const projects: Record<
     links: [
       {label: 'GitHub', url: 'https://github.com/csl-taipeitech/quadruped_robot_4_DOF.git'},
       {
-        label: 'VSLAM',
+        label: 'Isaac ROS Visual SLAM',
         url: 'https://github.com/NVIDIA-ISAAC-ROS/isaac_ros_visual_slam/tree/release-4.3/isaac_ros_visual_slam',
       },
-      {label: 'Depth to Laserscan', url: 'https://wiki.ros.org/depthimage_to_laserscan'},
-      {label: 'Related: Multi-map Navigation (TurtleBot3)', url: '/projects/turtlebot-multi-map-nav'},
+      {label: 'depthimage_to_laserscan', url: 'https://wiki.ros.org/depthimage_to_laserscan'},
+      {label: 'Related: Multi-Map Navigation (TurtleBot3)', url: '/projects/turtlebot-multi-map-nav'},
     ],
   },
   'usv-formation': {
     title: 'Vision-Only USV Fleet Formation in Rain and Darkness',
     description:
-      'Follower boats hold formation using only a camera and a Kalman filter, with no leader telemetry, speed sensor or GPS. Tested in a Unity simulation.',
+      'Follower boats hold formation using only a camera and a Kalman filter, with no leader telemetry, speed sensor, or GPS. Tested in a Unity simulation.',
     image: 'https://stanleychueh.com/images/portfolio/usv-formation.jpg',
     hero: (
       <figure>
@@ -1826,8 +1752,8 @@ const projects: Record<
         content: (
           <div className="space-y-4">
             <p>
-              Can a boat hold formation from what its camera sees, with nothing else to rely on? In simulated rain, night and storms, yes:
-              the Kalman filter holds followers within a few metres and recovers from a lost detection in about a second.
+              Can a boat hold formation from what its camera sees, with nothing else to rely on? In simulated rain, darkness, and storms, yes:
+              the Kalman filter holds followers within a few meters and recovers from a lost detection in about a second.
             </p>
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
               <ProjectMetric label="Formation error, dark storm" value="3.5 m vs 7.1 m Kalman OFF" />
@@ -1854,7 +1780,7 @@ const projects: Record<
         content: (
           <div className="space-y-4">
             <p>
-              When the leader&apos;s box shrinks, either the leader sped up or the follower slowed down. The filter separates the two using
+              When the leader&apos;s box shrinks, either the leader has sped up or the follower has slowed down. The filter separates the two using
               the follower&apos;s own commands, and keeps the leader&apos;s speed as a state it estimates from images alone. It also rejects
               boxes that disagree with its prediction.
             </p>
@@ -1877,8 +1803,7 @@ const projects: Record<
             <OnOffChart />
             <p>
               After a 2 s detection loss on these laps, Kalman is back in formation in 0.9 to 1.2 s, and Kalman OFF takes 1.8 to 5.2 s. In heavy
-              rain and at night, the original detector almost never found the leader, so I generated an auto-labelled rain, fog and night
-              dataset from the simulator and fine-tuned YOLOv8 on it. Detection rose to about 88% of frames, close to the maximum here because
+              rain and at night, the original detector almost never found the leader, so I generated an auto-labeled rain, fog, and night dataset from the simulator and fine-tuned YOLOv8 on it. Detection rose to about 88% of frames, close to the maximum here because
               the scheduled dropouts remove about 11%.
             </p>
           </div>
@@ -1908,10 +1833,10 @@ const projects: Record<
             </li>
             <li>
               <strong className="text-white">Simulation limits.</strong> The loop has zero processing delay. The hull model is simplified (thrust,
-              steering torque, drag, wave-driven heave, pitch and roll), with no wind or currents, and the own-speed model closely matches this
+              steering torque, drag, wave-driven heave, pitch, and roll), with no wind or currents, and the own-speed model closely matches this
               simulated hull. Box size is calibrated at a known starting distance, and the followers start on a shared signal.
             </li>
-            <li>These are 2 or 3 seeds per condition, so the results are descriptive rather than statistically confirmed.</li>
+            <li>Each condition was run with only 2 or 3 seeds, so the results are descriptive rather than statistically confirmed.</li>
           </ul>
         ),
       },
@@ -1921,7 +1846,7 @@ const projects: Record<
           <div className="space-y-3">
             <p>
               I built the simulator in Unity so the camera sees realistic motion and conditions: hulls pitch and roll on waves, boats leave wakes,
-              and rain, fog and night lighting can be set for each run.
+              and rain, fog, and night lighting can be set for each run.
             </p>
             <video autoPlay className="w-full rounded-lg shadow-lg" controls loop muted playsInline src="/videos/usv-formation-aerial.mp4" />
             <p className="text-sm text-gray-400 text-center">Water and wake rendering from above, in a scripted rendering test on a tighter turn</p>
