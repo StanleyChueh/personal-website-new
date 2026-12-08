@@ -85,7 +85,7 @@ export const heroData: Hero = {
       primary: true,
     },
     {
-      href: '/resume/Stanley_resume.pdf',
+      href: '/resume/Stanley_resume.pdf?v=20261208', // bump v when the PDF changes so phones/browsers skip their cached copy
       text: 'Resume',
       primary: false,
       Icon: ArrowDownTrayIcon,
